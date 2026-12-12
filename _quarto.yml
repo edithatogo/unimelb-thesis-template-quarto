@@ -1,39 +1,39 @@
 project:
   type: book
   output-dir: _book
-
 book:
-  title: "Thesis Title"
-  author: "Your Name"
-  date: "today"
+  title: "A Quarto PhD Thesis"
+  author: "Synthetic Student"
+  date: "2026-12-12"
+  output-file: thesis
   chapters:
     - index.qmd
+    - preamble/Declaration.qmd
     - preamble/Abstract.qmd
     - preamble/Acknowledgements.qmd
     - chapters/Chapter1.qmd
-    - appendices/AppendixA.qmd
   appendices:
-    - appendices/AppendixA.qmd # This is how Quarto handles appendices for numbering
-
-# Bibliography
-bibliography: bibliography.bib
+    - appendices/AppendixA.qmd
+bibliography: example/bibliography.bib
 thesis:
-  type: "PhD Thesis"
   degree: "Doctor of Philosophy"
   university: "The University of Melbourne"
-  university-url: "https://www.unimelb.edu.au"
-  department: "Department of Modernisation"
-  department-url: "https://www.unimelb.edu.au/modernisation"
-  school: "School of Advanced Templates"
-  school-url: "https://www.unimelb.edu.au/templates"
-  group: "Gemini CLI Research Group"
-  group-url: "https://www.gemini.com/research"
-  supervisor: "Gemini CLI"
-  examiner: "The User"
-  subject: "LaTeX Template Modernisation"
-  keywords: "LaTeX, Template, Modernisation, Gemini CLI"
-
+  department: "Synthetic Department"
+  school: "Synthetic School"
+  supervisors: "Prof. A. Supervisor; Dr. B. Co-supervisor"
+execute:
+  enabled: false
 format:
-  typst:
-    template: templates/thesis.typ
+  unimelb-typst:
+    toc: true
+  html:
+    theme: cosmo
+  pdf:
+    documentclass: report
+    pdf-engine: lualatex
+    latex-auto-install: false
+    papersize: a4
+    fontsize: 11pt
+    geometry: [left=3.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm]
+    template-partials: [templates/before-body.tex]
     toc: true
