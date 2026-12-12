@@ -36,15 +36,15 @@ text(1, 1, "Placeholder for TikZ figure")
 
 The R snippet is illustrative source, not an executed dependency of this template.
 
-![Synthetic process diagram.](../Figures/synthetic-process.svg){#fig-tikz_example}
+![Synthetic process diagram.](../Figures/synthetic-process.png){#fig-tikz_example}
 
 @fig-tikz_example shows a simple figure. For more complex layouts, subfigures can be used, as shown in @fig-subfigures_example.
 
 ::: {#fig-subfigures_example layout-ncol=2}
 
-![First synthetic subfigure.](../Figures/synthetic-process.svg){#fig-subfigure_a}
+![First synthetic subfigure.](../Figures/synthetic-process.png){#fig-subfigure_a}
 
-![Second synthetic subfigure.](../Figures/synthetic-process.svg){#fig-subfigure_b}
+![Second synthetic subfigure.](../Figures/synthetic-process.png){#fig-subfigure_b}
 
 Example of two subfigures.
 :::

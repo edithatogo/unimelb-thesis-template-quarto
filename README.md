@@ -83,3 +83,5 @@ The MIT notice in [LICENSE](LICENSE) applies to this template. Retain it when
 moving the engine into another repository. University branding is governed by
 its separate copyright and branding conditions and is not licensed by this MIT
 notice.
+
+The synthetic process figure retains its editable SVG source and uses a 192 ppi PNG in the example book. This avoids the duplicate PDF transparency group produced by the current SVG-to-PDF/LuaLaTeX inclusion path; the PDF checker still rejects structural warnings.
