@@ -1,91 +1,85 @@
-# Quarto Thesis Template
+# Quarto thesis starter
 
-This is a Quarto-based thesis template, adapted from a modernized University of Melbourne PhD thesis template. It is designed to be easy to use, customize, and maintain, with a focus on producing beautiful documents in various formats, including Typst, PDF, and HTML.
+Write a structured thesis in Quarto and render it as a Typst PDF, LaTeX PDF or
+HTML book. The root is a small starter; `example/` preserves the fuller scholarly
+example with front matter, citations, figures, tables, equations and appendices.
+Both use the same title-page implementation and metadata mapping.
 
-## Features
+## Tools and first build
 
-- **Multi-format Output:** Generate your thesis in Typst, PDF (via LaTeX), and HTML from the same source.
-- **Modern Tooling:** Uses Quarto for a powerful and flexible authoring experience.
-- **Structured Template:** A clear and organized structure for your thesis content.
-- **Customizable:** Easily customize the appearance of your thesis using templates.
-- **Automated CI/CD:** Comes with a pre-configured GitHub Actions workflow to automatically build and test your thesis.
+Install [Quarto 1.11.9](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.9).
+It includes the Typst compiler. The ordinary synthetic examples do not need R,
+Python packages or an AI service. Python 3 is used only by the verification tool.
 
-## Requirements
+```sh
+quarto render --to unimelb-typst
+quarto render example --to unimelb-typst
+quarto render --to html
+quarto render example --to html
+```
 
-- [Quarto CLI](https://quarto.org/docs/get-started/)
-- [Typst](https://typst.app/) (for rendering to Typst)
-- A LaTeX distribution (e.g., [TeX Live](https://www.tug.org/texlive/)) (for rendering to PDF via LaTeX)
+Each project's output is in its `_book/` directory; PDF output is `thesis.pdf`.
+The custom format name `unimelb-typst` selects the local thesis extension.
+Plain `typst` selects Quarto's bundled book format and is a separate design.
 
-## Setup
+LaTeX output requires a complete TeX Live installation with LuaLaTeX and SVG
+conversion (`rsvg-convert`). CI uses an immutable full TeX Live image.
 
-This project uses a Python virtual environment to manage dependencies. To get started, follow these steps:
+```sh
+quarto render --to pdf
+quarto render example --to pdf
+```
 
-1.  **Create the virtual environment:**
-    ```bash
-    python3 -m venv .venv
-    ```
+## Verification
 
-2.  **Activate the virtual environment:**
-    -   On macOS and Linux:
-        ```bash
-        source .venv/bin/activate
-        ```
-    -   On Windows:
-        ```bash
-        .venv\Scripts\activate
-        ```
+Install qpdf and Poppler (`pdfinfo` and `pdftotext`), then run:
 
-3.  **Install dependencies:**
-    ```bash
-    pip install -r requirements.txt
-    ```
+```sh
+python scripts/verify.py --format unimelb-typst
+python scripts/verify.py --format html
+python scripts/verify.py --format pdf
+```
 
-Once the virtual environment is activated, you can run the `quarto` commands as described in the "Usage" section.
+Each invocation copies the source to a fresh temporary directory, renders both
+books and inspects the resulting artifacts. PDF checks require a valid document,
+page inventory, title/author/degree/school on the first page and front matter.
+Unresolved cross-references fail verification. A successful synthetic build is
+not institutional approval, rights clearance or an accessibility certificate.
 
-## Usage
+## Authoring and customization
 
-### Local Rendering
+Edit each book's `_quarto.yml` for title, author, date, academic metadata and
+chapter order. Keep an appendix only in `book.appendices`. Content belongs in
+`preamble/`, `chapters/` and `appendices/`; bibliography paths are relative to the
+book root. Figure paths are relative to their chapter and are case-sensitive.
+The example uses a synthetic SVG instead of requiring a University logo.
 
-1.  **Install Dependencies:** Make sure you have Quarto, Typst, and a LaTeX distribution installed.
-2.  **Render the Thesis:** To render the thesis in all supported formats, run the following command from the root of the repository:
-    ```bash
-    quarto render
-    ```
-    To render to a specific format, use the `--to` flag:
-    ```bash
-    # Render to Typst
-    quarto render --to typst
+`_extensions/unimelb/` contains the Typst template and Quarto metadata partial.
+The nested example registers those same files, avoiding duplicated template code.
+`templates/thesis.typ` retains the original `project()` compatibility import.
+`templates/before-body.tex` customizes the LaTeX title page while keeping Quarto's
+maintained document, bibliography, cross-reference and package scaffolding.
+The former minimal `templates/unimelb.tex` is retained for provenance but is not
+the active PDF template.
 
-    # Render to HTML
-    quarto render --to html
-    ```
-    The output files will be located in the `_output` directory.
+The synthetic example's R and Python listings are displayed source. Enable
+execution explicitly for an author project and manage its actual runtime and
+data dependencies separately. Do not commit private thesis or research data.
 
-### Project Structure
+The older [roadmap](ROADMAP.md) is retained as historical intent; unverified
+compliance claims and estimated dates are not acceptance evidence. The current
+consolidation programme is in the receiving
+[Typst repository](https://github.com/edithatogo/unimelb-thesis-template-typst/pull/43).
 
-- **`_quarto.yml`**: The main configuration file for the Quarto project. This is where you set the title, author, and other metadata, as well as the structure of the thesis.
-- **`index.qmd`**: The main entry point of the thesis.
-- **`chapters/`**: Contains the individual chapters of your thesis as `.qmd` files.
-- **`preamble/`**: Contains the front matter of the thesis, such as the abstract, declaration, and acknowledgements.
-- **`appendices/`**: Contains the appendices of your thesis.
-- **`bibliography.bib`**: Your bibliography file in BibTeX format.
-- **`figures/`**: A directory to store your figures.
-- **`templates/`**: Contains the templates for different output formats (e.g., `thesis.typ` for Typst).
+## Implementation references
 
-## Customization
-
-- **Metadata:** Edit `_quarto.yml` to change the thesis title, author, and other metadata. The `thesis` key contains custom metadata that is used in the templates.
-- **Content:** Add, remove, or edit the `.qmd` files in the `chapters/`, `preamble/`, and `appendices/` directories to write your thesis.
-- **Styling:**
-    - **Typst:** To customize the Typst output, edit the `templates/thesis.typ` file.
-    - **HTML:** To customize the HTML output, you can add a `theme` to the `html` section of `_quarto.yml`. See the [Quarto documentation](https://quarto.org/docs/output-formats/html-themes.html) for more information.
-    - **PDF (via LaTeX):** To customize the PDF output, you can create a custom LaTeX template and reference it in the `pdf` section of `_quarto.yml`.
-
-## Contributing
-
-Contributions to improve this template are welcome! Please see the `CONTRIBUTING.md` file for more information.
+- [Quarto custom Typst formats and template partials](https://quarto.org/docs/output-formats/typst-custom.html)
+- [Quarto book output, metadata and output paths](https://quarto.org/docs/books/book-output.html)
+- [Quarto cross-references](https://quarto.org/docs/authoring/cross-references.html)
 
 ## License
 
-This template is available under the MIT License. See the `LICENSE` file for more details.
-The University of Melbourne logo is subject to the University's branding guidelines and copyright.
+The MIT notice in [LICENSE](LICENSE) applies to this template. Retain it when
+moving the engine into another repository. University branding is governed by
+its separate copyright and branding conditions and is not licensed by this MIT
+notice.

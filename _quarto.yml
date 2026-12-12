@@ -1,33 +1,39 @@
 project:
   type: book
   output-dir: _book
-
 book:
   title: "A Quarto PhD Thesis"
-  author: "James D. Harding"
-  date: "today"
+  author: "Synthetic Student"
+  date: "2026-12-12"
+  output-file: thesis
   chapters:
     - index.qmd
     - preamble/Declaration.qmd
     - preamble/Abstract.qmd
     - preamble/Acknowledgements.qmd
     - chapters/Chapter1.qmd
-
   appendices:
     - appendices/AppendixA.qmd
-
+bibliography: example/bibliography.bib
+thesis:
+  degree: "Doctor of Philosophy"
+  university: "The University of Melbourne"
+  department: "Synthetic Department"
+  school: "Synthetic School"
+  supervisors: "Prof. A. Supervisor; Dr. B. Co-supervisor"
+execute:
+  enabled: false
 format:
-  typst:
-    template: templates/thesis.typ
+  unimelb-typst:
     toc: true
-
-college: School for Infrastructure and Environment
-degree: Doctor of Philosophy
-year: 2023
-supervisors: |
-  Prof. A. Supervisor
-  Dr. B. Co-supervisor
-wordcount: |
-  tbc
-keywords: [template, demo]
-bibliography: bibliography.bib
+  html:
+    theme: cosmo
+  pdf:
+    documentclass: report
+    pdf-engine: lualatex
+    latex-auto-install: false
+    papersize: a4
+    fontsize: 11pt
+    geometry: [left=3.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm]
+    template-partials: [templates/before-body.tex]
+    toc: true
