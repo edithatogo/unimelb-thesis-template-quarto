@@ -1,14 +1,14 @@
-# Introduction {#ch-introduction}
+# Introduction {#sec-introduction}
 
 This chapter serves as an introduction to the thesis template and demonstrates various features, including citations, figures, tables, equations, and code listings.
-The structure of this document is based on the University of Melbourne's guidelines for thesis preparation.
+This is a synthetic demonstration; its successful render does not establish University submission approval.
 Key works in the field of document preparation include those by Knuth [@Knuth1984] and Lamport [@Lamport1986].
-We use LaTeX to typeset this document. We also use a Support Vector Machine (SVM).
+The same source renders through Typst, LaTeX and HTML. We also use a Support Vector Machine (SVM).
 Further resources can be found on the Comprehensive TeX Archive Network (CTAN) [@CTAN].
 
 ## Citations and Bibliography {#sec-citations}
 
-This template uses `biblatex` for bibliography management, which offers great flexibility.
+Quarto resolves citations from the declared BibTeX bibliography for each output format.
 Here are some examples of citation commands:
 
 *   `@key`: Basic citation, e.g., [@Reference1].
@@ -23,13 +23,10 @@ The bibliography is automatically generated at the end of the document.
 
 ## Figures and Subfigures {#sec-figures}
 
-Figures are crucial in a thesis. This template uses the `graphicx` package for including images and `subcaption` for handling subfigures.
-Always use vector graphics (like PDF or EPS) when possible for diagrams and plots to ensure scalability. For photographs, high-resolution raster graphics (PNG, JPG) are appropriate.
+Use SVG for this cross-format synthetic vector example. Asset paths are relative
+to the chapter and respect the case of the `Figures` directory.
 
-```{r}
-#| label: fig-tikz_example
-#| fig-cap: "Example of a figure created with `tikz`."
-#| echo: false
+```r
 # Placeholder for the tikz figure.
 # In a real Quarto document, you could use the tikz-engine
 # or include a pre-rendered SVG/PDF.
@@ -37,13 +34,17 @@ plot(1, type="n", xlab="", ylab="", axes=F)
 text(1, 1, "Placeholder for TikZ figure")
 ```
 
+The R snippet is illustrative source, not an executed dependency of this template.
+
+![Synthetic process diagram.](../Figures/synthetic-process.png){#fig-tikz_example}
+
 @fig-tikz_example shows a simple figure. For more complex layouts, subfigures can be used, as shown in @fig-subfigures_example.
 
 ::: {#fig-subfigures_example layout-ncol=2}
 
-![First subfigure.](figures/unimelb_logo.eps){#fig-subfigure_a}
+![First synthetic subfigure.](../Figures/synthetic-process.png){#fig-subfigure_a}
 
-![Second subfigure.](figures/unimelb_logo.eps){#fig-subfigure_b}
+![Second synthetic subfigure.](../Figures/synthetic-process.png){#fig-subfigure_b}
 
 Example of two subfigures.
 :::
@@ -70,32 +71,34 @@ Here's a simple numbered equation, Equation @eq-einstein:
 
 $$ E = mc^2 $${#eq-einstein}
 
-For a set of aligned equations, use the `align` environment, like in Equations @eq-align_start and @eq-align_end:
+For a set of aligned equations, use the `aligned` environment and a Quarto label,
+as in @eq-aligned:
 
 $$
-\begin{align}
-    a + b &= c \label{eq:align_start} \\
-    x + y + z &= w \label{eq:align_end}
-\end{align}
-$${#eq-align}
+\begin{aligned}
+    a + b &= c \\
+    x + y + z &= w
+\end{aligned}
+$$ {#eq-aligned}
 
-The `gather` environment can be used for centering multiple equations:
+The `gathered` environment centers multiple equations under one portable label,
+as in @eq-gathered:
 
 $$
-\begin{gather}
-    \int_0^\infty e^{-x^2} dx = \frac{\sqrt{\pi}}{2} \label{eq:gaussian_integral} \\
-    \sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6} \label{eq:basel_problem}
-\end{gather}
-$${#eq-gather}
+\begin{gathered}
+    \int_0^\infty e^{-x^2} dx = \frac{\sqrt{\pi}}{2} \\
+    \sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}
+\end{gathered}
+$$ {#eq-gathered}
 
-Refer to @ch-introduction for more examples, or a specific @sec-equations.
+Refer to @sec-introduction for more examples, or a specific @sec-equations.
 
 ## Code Listings {#sec-code}
 
 Quarto supports code listings with syntax highlighting.
 @lst-python_example shows a Python example.
 
-```python
+```{#lst-python_example .python lst-cap="A simple Python function."}
 def greet(name):
     """This function greets the person passed in as a parameter."""
     print(f"Hello, {name}!")
@@ -103,6 +106,5 @@ def greet(name):
 # Example usage
 greet("World")
 ```
-{#lst-python_example caption="A simple Python function."}
 
 This concludes the demonstration of common thesis elements.
